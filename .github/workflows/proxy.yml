@@ -4,20 +4,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git python3 python3-pip
-          git clone https://github.com/9seconds/mtproto-proxy.git
-          cd mtproto-proxy
+          sudo apt-get install -y python3 python3-pip
+          # دانلود مستقیم فایل بدون نیاز به دستور git clone پیچیده
+          wget https://github.com/9seconds/mtproto-proxy/archive/refs/heads/master.zip
+          unzip master.zip
+          cd mtproto-proxy-master
           pip3 install -r requirements.txt
-
-      - name: Run Proxy
-        run: |
-          cd mtproto-proxy
           nohup python3 mtproto-proxy.py --port 8880 > proxy.log 2>&1 &
           sleep 15
           cat proxy.log
