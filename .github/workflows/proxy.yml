@@ -1,0 +1,20 @@
+name: MTProto Proxy
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Install MTProto Proxy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-pip
+          git clone https://github.com/9seconds/mtproto-proxy.git
+          cd mtproto-proxy
+          pip3 install -r requirements.txt
+          # Running proxy on port 8880
+          nohup python3 mtproto-proxy.py --port 8880 > proxy.log 2>&1 &
+          sleep 15
+          cat proxy.log
