@@ -17,6 +17,13 @@ jobs:
       - name: Run Proxy
         run: |
           cd mtproto-proxy
-          nohup python3 mtproto-proxy.py --port 8880 > proxy.log 2>&1 &
+          # تغییر پورت به 443 که معمولاً باز است و کمتر ارور می‌دهد
+          nohup python3 mtproto-proxy.py --port 443 > proxy.log 2>&1 &
           sleep 15
+          # اگر با خطا مواجه شد، تمام متن خطا را اینجا چاپ کن
+          if [ $? -ne 0 ]; then
+            cat proxy.log
+            exit 1
+          fi
           cat proxy.log
+
