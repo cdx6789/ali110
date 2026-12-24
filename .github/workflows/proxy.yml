@@ -10,17 +10,27 @@ jobs:
       - name: Install and Run
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-pip git unzip
-          # دانلود مستقیم فایل ZIP از گیت‌هاب
-          wget https://github.com/9seconds/mtproto-proxy/archive/refs/heads/master.zip
-          unzip master.zip
-          cd mtproto-proxy-master
+          sudo apt-get install -y python3 python3-pip git
+          
+          # استفاده از git clone به جای دانلود فایل zip برای جلوگیری از ارور 404
+          git clone https://github.com/9seconds/mtproto-proxy.git
+          
+          # ورود به پوشه درست
+          cd mtproto-proxy
+          
+          # نصب نیازمندی‌ها
           pip3 install -r requirements.txt
+          
           # ساخت سکرت و اجرا
           export SECRET=$(openssl rand -hex 16)
           echo "---------------------------------------"
           echo "YOUR_SECRET_IS: $SECRET"
           echo "---------------------------------------"
+          
+          # اجرا در پس‌زمینه
           nohup python3 mtproto-proxy.py --port 443 --secret $SECRET > proxy.log 2>&1 &
+          
+          # صبر برای اجرا و نمایش لاگ
           sleep 15
           cat proxy.log
+
