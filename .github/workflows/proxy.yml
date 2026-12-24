@@ -10,29 +10,17 @@ jobs:
       - name: Install and Run
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-pip
-          cd mtproto-proxy
+          sudo apt-get install -y python3 python3-pip git unzip
+          # دانلود مستقیم فایل ZIP از گیت‌هاب
+          wget https://github.com/9seconds/mtproto-proxy/archive/refs/heads/master.zip
+          unzip master.zip
+          cd mtproto-proxy-master
           pip3 install -r requirements.txt
-          
-          # ساخت سکرت
+          # ساخت سکرت و اجرا
           export SECRET=$(openssl rand -hex 16)
           echo "---------------------------------------"
           echo "YOUR_SECRET_IS: $SECRET"
           echo "---------------------------------------"
-          
-          # اجرای پروکسی با پورت 8080 و اجبار به نمایش خطاها
-          nohup python3 mtproto-proxy.py --port 8080 --secret $SECRET > proxy.log 2>&1 &
-          
-          sleep 10
-          
-          # بررسی اینکه آیا فایل لاگ ساخته شده یا نه
-          if [ -f proxy.log ]; then
-            echo "LOG CONTENT:"
-            cat proxy.log
-          else
-            echo "Error: proxy.log was not created!"
-            exit 1
-          fi
-
-
-
+          nohup python3 mtproto-proxy.py --port 443 --secret $SECRET > proxy.log 2>&1 &
+          sleep 15
+          cat proxy.log
