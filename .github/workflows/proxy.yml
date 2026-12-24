@@ -12,11 +12,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y python3 python3-pip git
           
-          # استفاده از git clone به جای دانلود فایل zip برای جلوگیری از ارور 404
-          git clone https://github.com/9seconds/mtproto-proxy.git
-          
-          # ورود به پوشه درست
-          cd mtproto-proxy
+          # استفاده از لینک مستقیم برای جلوگیری از درخواست نام کاربری
+          # ما از دستور git clone با پروتکل متفاوت استفاده نمی‌کنیم، بلکه مستقیم فایل را دانلود می‌کنیم
+          # این بار از روش دانلود فایل ZIP بدون نیاز به گیت استفاده می‌کنیم تا ارور 128 حذف شود
+          wget https://github.com/9seconds/mtproto-proxy/archive/refs/heads/master.zip
+          unzip master.zip
+          cd mtproto-proxy-master
           
           # نصب نیازمندی‌ها
           pip3 install -r requirements.txt
@@ -33,4 +34,5 @@ jobs:
           # صبر برای اجرا و نمایش لاگ
           sleep 15
           cat proxy.log
+
 
