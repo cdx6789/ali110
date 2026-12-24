@@ -7,23 +7,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Install Dependencies
+      - name: Install and Run
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-pip git unzip
-          # دانلود مستقیم فایل ZIP بدون نیاز به احراز هویت
-          wget https://github.com/9seconds/mtproto-proxy/archive/refs/heads/master.zip
-          unzip master.zip
-          cd mtproto-proxy-master
+          sudo apt-get install -y python3 python3-pip
+          # ما از همان فایلی که در مرحله Checkout دانلود شده استفاده می‌کنیم
+          # یعنی نیازی به wget یا git clone نیست!
+          cd mtproto-proxy
           pip3 install -r requirements.txt
-
-      - name: Run Proxy
-        run: |
-          cd mtproto-proxy-master
-          # ساخت یک سکرت تصادفی و اجرا با پورت 443
           export SECRET=$(openssl rand -hex 16)
           echo "Your Secret is: $SECRET"
           nohup python3 mtproto-proxy.py --port 443 --secret $SECRET > proxy.log 2>&1 &
           sleep 15
           cat proxy.log
+
 
